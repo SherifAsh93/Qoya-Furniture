@@ -14,7 +14,7 @@ export default function StoresPage() {
     <div className="bg-[#FAF8F3]">
 
       {/* ── PAGE HEADER ─────────────────────────────────────────────────────── */}
-      <section className="relative h-[50vh] min-h-[360px] sm:min-h-[420px] flex items-end overflow-hidden">
+      <section className="relative h-screen flex items-end overflow-hidden">
         <img
           src={I.m26}
           alt="QOYA Showroom"

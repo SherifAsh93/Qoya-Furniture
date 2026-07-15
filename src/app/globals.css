@@ -78,3 +78,29 @@
   backdrop-filter: blur(8px);
   box-shadow: 0 1px 0 rgba(26, 18, 16, 0.07);
 }
+
+/* ── Scroll pill indicator ──────────────────────────────────────────────── */
+.scroll-pill {
+  width: 26px;
+  height: 44px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 20px;
+  position: relative;
+}
+.scroll-pill::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 2px;
+  animation: scroll-dot 1.8s ease infinite;
+}
+@keyframes scroll-dot {
+  0%   { top: 7px;  opacity: 1; }
+  80%  { top: 22px; opacity: 0; }
+  100% { top: 7px;  opacity: 0; }
+}

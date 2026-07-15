@@ -14,7 +14,7 @@ export default function ContactPage() {
     <div className="bg-[#FAF8F3]">
 
       {/* ── PAGE HEADER ─────────────────────────────────────────────────────── */}
-      <section className="relative h-[45vh] min-h-[320px] sm:min-h-[380px] flex items-end overflow-hidden">
+      <section className="relative h-screen flex items-end overflow-hidden">
         <img
           src={I.m31}
           alt="QOYA Contact"

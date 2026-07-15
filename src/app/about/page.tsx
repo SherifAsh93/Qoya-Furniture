@@ -14,7 +14,7 @@ export default function AboutPage() {
     <div className="bg-[#FAF8F3]">
 
       {/* ── PAGE HEADER ─────────────────────────────────────────────────────── */}
-      <section className="relative h-[50vh] min-h-[380px] sm:min-h-[440px] flex items-end overflow-hidden">
+      <section className="relative h-screen flex items-end overflow-hidden">
         <img
           src={I.m4}
           alt="QOYA living room"
