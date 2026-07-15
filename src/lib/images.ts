@@ -1,113 +1,127 @@
-export const img = (id: string, size = "w1600") =>
-  `https://drive.google.com/thumbnail?id=${id}&sz=${size}`;
+// Local image paths (downloaded from Google Drive into /public/images/)
+export const I = {
+  // ── March 2025 ────────────────────────────────────────────────────────────
+  m1:  "/images/mar25/mar25-1.jpg",
+  m2:  "/images/mar25/mar25-2.jpg",   // dining room wide ★
+  m3:  "/images/mar25/mar25-3.jpg",   // sideboard detail
+  m4:  "/images/mar25/mar25-4.jpg",   // living room full scene ★ HERO
+  m5:  "/images/mar25/mar25-5.jpg",
+  m6:  "/images/mar25/mar25-6.jpg",
+  m7:  "/images/mar25/mar25-7.jpg",
+  m8:  "/images/mar25/mar25-8.jpg",
+  m9:  "/images/mar25/mar25-9.jpg",
+  m10: "/images/mar25/mar25-10.jpg",
+  m11: "/images/mar25/mar25-11.jpg",
+  m12: "/images/mar25/mar25-12.jpg",
+  m13: "/images/mar25/mar25-13.jpg",
+  m14: "/images/mar25/mar25-14.jpg",
+  m15: "/images/mar25/mar25-15.jpg",
+  m16: "/images/mar25/mar25-16.jpg",
+  m17: "/images/mar25/mar25-17.jpg",
+  m18: "/images/mar25/mar25-18.jpg",
+  m19: "/images/mar25/mar25-19.jpg",
+  m20: "/images/mar25/mar25-20.jpg",
+  m21: "/images/mar25/mar25-21.jpg",  // ★ wide hero candidate
+  m22: "/images/mar25/mar25-22.jpg",
+  m23: "/images/mar25/mar25-23.jpg",
+  m24: "/images/mar25/mar25-24.jpg",
+  m25: "/images/mar25/mar25-25.jpg",
+  m26: "/images/mar25/mar25-26.jpg",  // ★ stores page header
+  m27: "/images/mar25/mar25-27.jpg",
+  m28: "/images/mar25/mar25-28.jpg",
+  m29: "/images/mar25/mar25-29.jpg",
+  m30: "/images/mar25/mar25-30.jpg",
+  m31: "/images/mar25/mar25-31.jpg",  // ★ contact page header
+  m32: "/images/mar25/mar25-32.jpg",
+  m33: "/images/mar25/mar25-33.jpg",
+  m34: "/images/mar25/mar25-34.jpg",
+  m35: "/images/mar25/mar25-35.jpg",
+  m36: "/images/mar25/mar25-36.jpg",
+  m37: "/images/mar25/mar25-37.jpg",
+  m38: "/images/mar25/mar25-38.jpg",
+  m39: "/images/mar25/mar25-39.jpg",
 
-// ── March 2025 collection ──────────────────────────────────────────────────
-export const MAR25 = [
-  "12_9FvULUT2W9rMP95nwftCUdh7_Kenwb", // Mar25-1
-  "1IiDk_ZQ3_y8_MhVzL3XDUfeD2hbvZ9kc", // Mar25-2  dining room wide
-  "1NyI-fLVU9z-6RDa7RE2z54XqT4Ph1n9l", // Mar25-3  sideboard detail
-  "1ed20kFr8FshLa8ihSwHYHpVZDx045dwz",  // Mar25-4  living room full scene ★ HERO
-  "1LdznZAyFpW2j2CpinP8CFMvYAdODHKS0", // Mar25-5
-  "14t0uYQmGd68hYw8iiw6bKc9S5nLfp__J", // Mar25-6
-  "1Ues0eX7WjYUglGxLg4lndXgs_Q4bYsE_", // Mar25-7
-  "1unm1WRWhO8X9lz2EiBjc604RofpGsJNb", // Mar25-8
-  "1XAZmlJTOT31MpZLcTB5BirXb_USj0UHL", // Mar25-9
-  "1kb_9c4Jc2-6U62Kuj5oxH_72ZKvWrZ8L", // Mar25-10
-  "1we2y0lA3Bq96Dx-wEosNJFzYlkgS-v83", // Mar25-11
-  "1Db7RalsBUQ8KY7HCGbc9pAiDAlAzFwqc", // Mar25-12
-  "1-mrnhWRmugjmZs-S3HKPOtWaDogj23PP", // Mar25-13
-  "1rSAhQ7tdndrvB-PNLGV97XizLBzEsb34", // Mar25-14
-  "1nNR1aDjb35j6fJzIpWx5zPHuMUTRMlXu", // Mar25-15
-  "1uaMeFjOTkHJUP7fsE5E62IKBs8nKDrZm", // Mar25-16
-  "1mlaixImRK_ZjVu787g1uW065kJJGsTMM", // Mar25-17
-  "1UtQNYJCCs6sqQ5xt1_g_POMB-UjVb0sf", // Mar25-18
-  "181Po92l_h9Mk19Soq7aksJMTUaLrs2Od", // Mar25-19
-  "16gOr3ofsJDd7VXHxvpsBoKD5-mSg_Z1_", // Mar25-20
-  "1OG-4oIMaURJ0QUvzR6ov13dJvr8vRoec", // Mar25-21
-  "1TESfPiozq2C8DxaYMVSZT6jmsbx4zVwT", // Mar25-22
-  "1z9PDCB8HUPGdcRPEoi6iIwgXnopSitpd", // Mar25-23
-  "1_UsGqkugHDQeb0TehHxsg2MVVyP67grm", // Mar25-24
-  "1pptJw9i84y0o5F9NRpIkd73Q8cMnrbYd", // Mar25-25
-  "1fuJi0ROw3UTm0bil3kUjVvVEJ2czcQdH", // Mar25-26
-  "1LG6a26s-tkgEc_oHvOC8zwWgASd3nrru", // Mar25-27
-  "18ZxbR64ujRn0p1i_tyPjJ3PsBkeeW-3_", // Mar25-28
-  "1mhcZxoev-nt0oCp7xMIIANwgscdUps1B", // Mar25-29
-  "1mhbPatz_4jsb2is9EufTcWO34AQhxEgo", // Mar25-30
-  "13XYs4Y0Uk-7r1KyHc7ThJF3JNBPX51ce", // Mar25-31
-  "1401MQBjOHJBYDX-YKG7faCvs5zBr7iKK", // Mar25-32
-  "1Jhz0o5hkkf_s3Bz0hgixUkc2f2TlYUPH", // Mar25-33
-  "1fjWjf2dFFS6hOIkxcSYW9kEuNMUcB2o9", // Mar25-34
-  "1KOFt9c4wu1BVF61ZSkw7eswu9_KrfYYG", // Mar25-35
-  "1xFaZsMAexwKfij_eK_hkpcALxc4hzaqK", // Mar25-36
-  "1KZBrmqEDC9mhj1WS75CEOuY7JDOXN-pC", // Mar25-37
-  "1Z_k1LkwBJHnyDS03oGg497Ul912YaSfJ", // Mar25-38
-  "1vlqrcXRHywthuvDk4OCFJcqKfeBp03K9", // Mar25-39
+  // ── September / October 2025 ───────────────────────────────────────────────
+  s2:  "/images/sep25/sep25-2.jpg",   // bedroom detail ★ BEDROOM HERO
+  s3:  "/images/sep25/sep25-3.jpg",
+  s4:  "/images/sep25/sep25-4.jpg",
+  s5:  "/images/sep25/sep25-5.jpg",
+  s6:  "/images/sep25/sep25-6.jpg",
+  s7:  "/images/sep25/sep25-7.jpg",
+  s8:  "/images/sep25/sep25-8.jpg",
+  s9:  "/images/sep25/sep25-9.jpg",
+  s10: "/images/sep25/sep25-10.jpg",
+  s11: "/images/sep25/sep25-11.jpg",
+  s12: "/images/sep25/sep25-12.jpg",
+  s13: "/images/sep25/sep25-13.jpg",
+  s14: "/images/sep25/sep25-14.jpg",
+  s15: "/images/sep25/sep25-15.jpg",
+  s16: "/images/sep25/sep25-16.jpg",
+  s17: "/images/sep25/sep25-17.jpg",
+  s19: "/images/sep25/sep25-19.jpg",
+  s20: "/images/sep25/sep25-20.jpg",
+  s21: "/images/sep25/sep25-21.jpg",
+  s22: "/images/sep25/sep25-22.jpg",
+  s23: "/images/sep25/sep25-23.jpg",
+  s24: "/images/sep25/sep25-24.jpg",
+  s25: "/images/sep25/sep25-25.jpg",
+  s26: "/images/sep25/sep25-26.jpg",
+  s27: "/images/sep25/sep25-27.jpg",
+  s28: "/images/sep25/sep25-28.jpg",
+  s29: "/images/sep25/sep25-29.jpg",
+  s30: "/images/sep25/sep25-30.jpg",
+  s31: "/images/sep25/sep25-31.jpg",
+  s32: "/images/sep25/sep25-32.jpg",
+  s33: "/images/sep25/sep25-33.jpg",
+  s34: "/images/sep25/sep25-34.jpg",
+  s35: "/images/sep25/sep25-35.jpg",
+  s36: "/images/sep25/sep25-36.jpg",
+  s37: "/images/sep25/sep25-37.jpg",
+  s38: "/images/sep25/sep25-38.jpg",
+  s39: "/images/sep25/sep25-39.jpg",
+  s40: "/images/sep25/sep25-40.jpg",
+  s41: "/images/sep25/sep25-41.jpg",
+  s42: "/images/sep25/sep25-42.jpg",
+  s43: "/images/sep25/sep25-43.jpg",
+  s44: "/images/sep25/sep25-44.jpg",
+  s45: "/images/sep25/sep25-45.jpg",
+  s48: "/images/sep25/sep25-48.jpg",
+  s49: "/images/sep25/sep25-49.jpg",
+  s50: "/images/sep25/sep25-50.jpg",
+  s51: "/images/sep25/sep25-51.jpg",
+  o1:  "/images/sep25/oct25-1.jpg",
+  o2:  "/images/sep25/oct25-2.jpg",   // ★ hero candidate
+};
+
+// ── Key images ───────────────────────────────────────────────────────────────
+export const HERO       = I.m4;   // living room full scene
+export const HERO_2     = I.m2;   // dining room wide
+export const HERO_3     = I.s2;   // bedroom
+
+// ── Collection cover images ───────────────────────────────────────────────────
+export const LIVING_COVER  = I.m4;
+export const BEDROOM_COVER = I.s2;
+export const DINING_COVER  = I.m2;
+export const ACCENT_COVER  = I.m3;
+
+// ── Curated sets per category ─────────────────────────────────────────────────
+export const LIVING_IMAGES  = [I.m4, I.m5,  I.m6,  I.m7,  I.m8,  I.m9,  I.m10, I.m11];
+export const DINING_IMAGES  = [I.m2, I.m3,  I.m12, I.m13, I.m14, I.m15, I.m16, I.m17];
+export const BEDROOM_IMAGES = [I.s2, I.s3,  I.s4,  I.s5,  I.s6,  I.s7,  I.s8,  I.s9];
+export const ACCENT_IMAGES  = [I.m18,I.m19, I.m20, I.m22, I.m23, I.m24, I.m25, I.s10];
+
+// ── Gallery — all images, Mar25 first then Sep25 ─────────────────────────────
+export const MAR25_IMAGES = [
+  I.m1,  I.m2,  I.m3,  I.m4,  I.m5,  I.m6,  I.m7,  I.m8,  I.m9,  I.m10,
+  I.m11, I.m12, I.m13, I.m14, I.m15, I.m16, I.m17, I.m18, I.m19, I.m20,
+  I.m21, I.m22, I.m23, I.m24, I.m25, I.m26, I.m27, I.m28, I.m29, I.m30,
+  I.m31, I.m32, I.m33, I.m34, I.m35, I.m36, I.m37, I.m38, I.m39,
 ];
-
-// ── September / October 2025 collection ───────────────────────────────────
-export const SEP25 = [
-  "16NkTX1-WTqQV812YkYBWX1oq_Uz9z7oe", // Sep25-2  bedroom detail ★ BEDROOM HERO
-  "14R5dJRk4-duJLl-cAuQbG8g1l-TRFXXz", // Sep25-3
-  "1MNF8y0c-iHmmv3PueXzOqbGsSQ8X2Iut", // Sep25-4
-  "1oI93F73RPHMKmf7XpN4ZbytsPHujTdQz", // Sep25-5
-  "1BfjCH8RlM5TH2dLvB3Ggw-MfcvoIXiCC", // Sep25-6
-  "1X_z9mL5IalugWDhas9Z8O673oRSaVpB-", // Sep25-7
-  "1r2ACv04w-Lq7cO6BO01fusG7i2c6gKYB", // Sep25-8
-  "1hV3xEEW167ltNhKi_F6UVrt0Mr1OL5d4", // Sep25-9
-  "1hcHG_o0DF7Qjs0HfrP5SDQZ7R2zrC-45", // Sep25-10
-  "1j3yhVBBlLAjhKy0OJlcrslO0CG2d-BmW", // Sep25-11
-  "1qGz5F_QWHLH-kXZ6vQkeex7B81e7eCJ0", // Sep25-12
-  "1XbtAohFnReyw9hO3S6DsMmT1WlN4CS-N", // Sep25-13
-  "1k_Km_gzPyPOS32lWQ-ZJJPBQAsh8vFmO", // Sep25-14
-  "1PdLZsC-8j5_HSAOoqF8p_bjxuOoZbYxb", // Sep25-15
-  "1TS3-FXLklDPSOH6z_pQCkPJyYGVJU1hs", // Sep25-16
-  "1j9wgzkEIut5ntenD-03uWXN9TH5V29VP", // Sep25-17
-  "16Vu6Gp91ooXLwwO8-tEzsKOkx1ss_WgD", // Sep25-19
-  "1bPb_x0YazX-66NHjwXDZnWpupeBtziDn", // Sep25-20
-  "1CoTFswxDVYjkX8TZjzz1IKHX0jL2A459", // Sep25-21
-  "12r492ZVZHLwhpFDmcoBR-UuYJFG2y1Yp", // Sep25-22
-  "1og4CRBW4iZ7rUYQX86w5WUm0hSykqHn8", // Sep25-23
-  "1yeQTK3jQyjbjuhYC2iA54tw1wiAQZfJy", // Sep25-24
-  "17cvRKplsO8O92A2x1UWPaYh399eD-kja", // Sep25-25
-  "1Ucz7qe8MuwZ5FIdRZxi-GIZ8g2i1ZkxW", // Sep25-26
-  "1QMZY4c8MjfEBhJwdZhVE5EuFCFAWmCiP", // Sep25-27
-  "1jbZqFU4KjrLysgtagPMm-0D-DjXBzdCY", // Sep25-28
-  "1LqFD-XTScCyCztJE7e9tMejx4dCm0vlR", // Sep25-29
-  "1YMrb3ITxEeMV2wD5QAqpThE4A9b_tDdn", // Sep25-30
-  "1MJvCIkiYlzmjj93DmDhAyUE5m1wWa8TB", // Sep25-31
-  "1RsZnYm0c4x7O8kgOXPk0V1INitkNKXkL", // Sep25-32
-  "1hBSbiToXb7qr3m6XyLBz4Rsm1BLAoV3e", // Sep25-33
-  "1me_BYDAs_VXV1WSdJ_zgecaFg6T5ySv-", // Sep25-34
-  "1ybLH67z1kZtRuyCSjHZ3Infcz9K6Je1g", // Sep25-35
-  "1WzYoZNb_3N3XmZtrD1aBkB3eEX53weHQ", // Sep25-36
-  "1Xg5izi1YQRCc5ZNYfjFyjD_i1Fbvi-yW", // Sep25-37
-  "1I_BUet3ys4Il5qLiJZCCvDLr0190w0jJ", // Sep25-38
-  "1Ccqcyv0FH0ZBQ7qmCR9SfagjsqX57rBU", // Sep25-39
-  "1yrfrIzRL4AEuu683fitbc53driiFDlJs",  // Sep25-40
-  "1zxH9yK7RImEQhRt_fSpQpJVvEowoJkI2", // Sep25-41
-  "1KdzRB7m-hiT9H8ZbJ7_uJyEqkfPRRXw5", // Sep25-42
-  "1pibr9kthtVS2Oh14GR4tqZ26AhkGRTY3", // Sep25-43
-  "1L6xqKHwYZdTIDmJa5b7n8JNMz3VSEflZ", // Sep25-44
-  "1JoItbxmipEu_piB_k3cp9I8GlU9dvV6f", // Sep25-45
-  "1v6Y8vpYaV5VMoOkru2IURFyCMGtV-YG_", // Sep25-48
-  "1qdXugQA-lAKCim9ZiDBYFgXhOedp4mVj", // Sep25-49
-  "1flTYGijTgcjVsR3AWPIdfjZNLeeu8pGK", // Sep25-50
-  "1DIMR9JUkVte5GO3qQIpdYmvEuUkNnFl5", // Sep25-51
-  "1BvEyoK5ne5fJ1S-B4Khl8n3gzJkWsoah", // Oct25-2
-  "1kFQuKidlKq-6Bj8zcJ2JiBOG7V-GNhBf", // Oct25-1
+export const SEP25_IMAGES = [
+  I.s2,  I.s3,  I.s4,  I.s5,  I.s6,  I.s7,  I.s8,  I.s9,  I.s10, I.s11,
+  I.s12, I.s13, I.s14, I.s15, I.s16, I.s17, I.s19, I.s20, I.s21, I.s22,
+  I.s23, I.s24, I.s25, I.s26, I.s27, I.s28, I.s29, I.s30, I.s31, I.s32,
+  I.s33, I.s34, I.s35, I.s36, I.s37, I.s38, I.s39, I.s40, I.s41, I.s42,
+  I.s43, I.s44, I.s45, I.s48, I.s49, I.s50, I.s51, I.o1,  I.o2,
 ];
-
-// ── Curated selections ─────────────────────────────────────────────────────
-export const HERO_ID    = "1ed20kFr8FshLa8ihSwHYHpVZDx045dwz"; // living room scene
-export const HERO_ID_2  = "1IiDk_ZQ3_y8_MhVzL3XDUfeD2hbvZ9kc"; // dining room
-export const HERO_ID_3  = "16NkTX1-WTqQV812YkYBWX1oq_Uz9z7oe"; // bedroom
-
-// All images combined for gallery (Mar25 first, then Sep25)
-export const ALL_IMAGES = [...MAR25, ...SEP25];
-
-// Curated sets per collection category
-// NOTE: Reassign these once images are viewed to match exact categories
-export const LIVING_IDS  = [MAR25[3], MAR25[4], MAR25[5], MAR25[6], MAR25[7], MAR25[8], SEP25[3], SEP25[4], SEP25[5]];
-export const DINING_IDS  = [MAR25[1], MAR25[2], MAR25[9], MAR25[10], MAR25[11], MAR25[12], MAR25[13], MAR25[14]];
-export const BEDROOM_IDS = [SEP25[0], SEP25[1], SEP25[2], SEP25[6], SEP25[7], SEP25[8], SEP25[9], SEP25[10]];
-export const ACCENT_IDS  = [MAR25[15], MAR25[16], MAR25[17], MAR25[18], SEP25[11], SEP25[12], SEP25[13]];
+export const ALL_IMAGES = [...MAR25_IMAGES, ...SEP25_IMAGES];
