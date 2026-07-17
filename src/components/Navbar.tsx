@@ -23,56 +23,53 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  // Close menu on route change
   useEffect(() => { setOpen(false); }, [pathname]);
 
   return (
     <>
       {/* ── Top Bar ─────────────────────────────────────────────────────────── */}
-      <header className="fixed top-0 left-0 right-0 z-50" style={{ background: "#1A1410" }}>
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-16">
-          <div className="flex items-center h-[68px] sm:h-[76px] relative">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0F0D0C]">
+        <div className="px-5 sm:px-8">
+          <div className="flex items-center justify-between h-[62px] sm:h-[70px]">
 
-            {/* HAMBURGER — mobile left */}
+            {/* HAMBURGER — left */}
             <button
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => setOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden text-white/70 hover:text-white transition-colors p-1 z-10"
+              className="text-white/70 hover:text-white transition-colors p-1 z-10 lg:hidden"
             >
               <Menu size={24} />
             </button>
 
-            {/* LEFT NAV — desktop only */}
-            <nav className="hidden lg:flex items-center gap-10 xl:gap-14">
+            {/* DESKTOP LEFT NAV */}
+            <nav className="hidden lg:flex items-center gap-10">
               {NAV.slice(0, 2).map((l) => (
                 <Link key={l.href} href={l.href}
-                  className="text-[9px] tracking-[3.5px] uppercase text-[#C8B9A8]/65 hover:text-[#C8B9A8] transition-colors duration-300">
+                  className="text-[9px] tracking-[3px] uppercase text-white/60 hover:text-white transition-colors duration-300">
                   {l.label}
                 </Link>
               ))}
             </nav>
 
-            {/* LOGO — centered, with subtle warm glow backing */}
-            <Link
-              href="/"
-              className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
-              style={{ background: "rgba(184,146,90,0.08)", padding: "6px 20px" }}
-            >
-              <Image
-                src="/logo.png"
-                alt="QOYA Furniture"
-                width={140}
-                height={56}
-                className="h-[52px] sm:h-[60px] w-auto object-contain block"
-                priority
-              />
+            {/* LOGO — right on mobile, center on desktop */}
+            <Link href="/" className="lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+              <div className="bg-[#F5EDE4] px-4 py-1.5 flex items-center justify-center">
+                <Image
+                  src="/logo.png"
+                  alt="QOYA Furniture"
+                  width={130}
+                  height={52}
+                  className="h-[44px] sm:h-[52px] w-auto object-contain block"
+                  priority
+                />
+              </div>
             </Link>
 
-            {/* RIGHT NAV — desktop only */}
-            <div className="hidden lg:flex items-center gap-10 xl:gap-14 ml-auto">
+            {/* DESKTOP RIGHT NAV */}
+            <div className="hidden lg:flex items-center gap-10">
               {NAV.slice(2).map((l) => (
                 <Link key={l.href} href={l.href}
-                  className="text-[9px] tracking-[3.5px] uppercase text-[#C8B9A8]/65 hover:text-[#C8B9A8] transition-colors duration-300">
+                  className="text-[9px] tracking-[3px] uppercase text-white/60 hover:text-white transition-colors duration-300">
                   {l.label}
                 </Link>
               ))}
@@ -82,36 +79,36 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* ── Mobile Overlay Menu ──────────────────────────────────────────────── */}
+      {/* ── Mobile Overlay ───────────────────────────────────────────────────── */}
+      {/* semi-transparent so hero shows behind — exactly like bar.jpeg */}
       <div
-        className={`fixed inset-0 z-[60] flex flex-col lg:hidden transition-all duration-500 ${
+        className={`fixed inset-0 z-[60] flex flex-col lg:hidden transition-opacity duration-400 ${
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
-        style={{ background: "rgba(20,16,12,0.97)" }}
+        style={{ background: "rgba(10, 8, 6, 0.92)" }}
       >
-        {/* Top strip */}
-        <div className="flex items-center justify-between h-[68px] px-5" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+
+        {/* Top strip: X left · brand right */}
+        <div className="flex items-center justify-between h-[62px] sm:h-[70px] px-5"
+          style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
           <button onClick={() => setOpen(false)} className="text-white/60 hover:text-white transition-colors p-1">
             <X size={24} />
           </button>
-          <Link href="/" onClick={() => setOpen(false)}
-            className="font-display text-[#C8B9A8] text-[13px] tracking-[8px] uppercase font-light">
+          <span className="font-display text-[#C8B9A8]/70 text-[11px] tracking-[8px] uppercase font-light pr-1">
             QOYA FURNITURE
-          </Link>
-          {/* spacer to balance layout */}
-          <div className="w-8" />
+          </span>
         </div>
 
         {/* Large brand name */}
-        <div className="px-6 pt-10 pb-6">
-          <p className="font-display text-white/90 font-light leading-none"
-            style={{ fontSize: "clamp(44px, 14vw, 72px)", letterSpacing: "6px" }}>
+        <div className="px-6 pt-8 pb-2">
+          <p className="font-display text-white font-light"
+            style={{ fontSize: "clamp(52px, 16vw, 80px)", letterSpacing: "4px", lineHeight: 1 }}>
             QOYA
           </p>
         </div>
 
-        {/* Nav links — left-aligned with active highlight */}
-        <nav className="flex-1 overflow-y-auto">
+        {/* Nav links — left aligned, active = white full-width bar */}
+        <nav className="flex-1 flex flex-col justify-start mt-2">
           {NAV.map((l) => {
             const active = pathname === l.href;
             return (
@@ -119,10 +116,10 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className={`flex items-center px-6 py-4 text-[15px] tracking-[2px] uppercase transition-colors duration-200 ${
+                className={`flex items-center px-6 py-[14px] text-[14px] sm:text-[15px] tracking-[2px] uppercase font-light border-b transition-colors duration-200 ${
                   active
-                    ? "bg-white text-[#1A1410] font-medium"
-                    : "text-white/75 hover:text-white hover:bg-white/5"
+                    ? "bg-white text-[#0F0D0C] font-medium border-white"
+                    : "text-white/75 hover:text-white border-white/6 hover:bg-white/5"
                 }`}
               >
                 {l.label}
@@ -131,13 +128,12 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Bottom row */}
-        <div className="flex items-center justify-between px-6 py-6"
-          style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-          <div className="flex gap-6 text-[8px] tracking-[3px] uppercase text-white/25">
+        {/* Bottom: socials + CTA */}
+        <div className="flex items-center justify-between px-6 py-5"
+          style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
+          <div className="flex gap-5 text-[8px] tracking-[3px] uppercase text-white/25">
             <a href="#" className="hover:text-white/50 transition-colors">Instagram</a>
             <a href="#" className="hover:text-white/50 transition-colors">Facebook</a>
-            <a href="#" className="hover:text-white/50 transition-colors">WhatsApp</a>
           </div>
           <Link href="/contact" onClick={() => setOpen(false)}
             className="text-[8px] tracking-[3px] uppercase border border-[#B8925A]/60 text-[#B8925A] px-5 py-2.5 hover:bg-[#B8925A] hover:text-white transition-all">
