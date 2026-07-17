@@ -48,14 +48,13 @@ export default function Navbar() {
             </button>
 
             {/* LOGO — always centered */}
-            <Link href="/" className="absolute left-1/2 -translate-x-1/2">
+            <Link href="/" className="absolute left-1/2 -translate-x-1/2 bg-white px-3 py-1">
               <Image
                 src="/logo.jpg"
                 alt="QOYA Furniture"
-                width={110}
-                height={44}
-                className="h-[44px] sm:h-[50px] w-auto object-contain"
-                style={{ mixBlendMode: "screen" }}
+                width={120}
+                height={48}
+                className="h-[42px] sm:h-[48px] w-auto object-contain block"
                 priority
               />
             </Link>
@@ -88,14 +87,13 @@ export default function Navbar() {
           <button onClick={() => setOpen(false)} className="text-white/70 hover:text-white transition-colors p-1">
             <X size={22} />
           </button>
-          <Link href="/" onClick={() => setOpen(false)} className="absolute left-1/2 -translate-x-1/2">
+          <Link href="/" onClick={() => setOpen(false)} className="absolute left-1/2 -translate-x-1/2 bg-white px-3 py-1">
             <Image
               src="/logo.jpg"
               alt="QOYA Furniture"
-              width={100}
-              height={40}
-              className="h-[40px] w-auto object-contain"
-              style={{ mixBlendMode: "screen" }}
+              width={110}
+              height={44}
+              className="h-[40px] w-auto object-contain block"
             />
           </Link>
         </div>
