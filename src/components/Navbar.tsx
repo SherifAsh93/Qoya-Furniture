@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
 const NAV = [
@@ -13,35 +14,25 @@ const NAV = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open,     setOpen]     = useState(false);
-
-  useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 60);
-    fn();
-    window.addEventListener("scroll", fn, { passive: true });
-    return () => window.removeEventListener("scroll", fn);
-  }, []);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  const textCol = scrolled ? "text-[#1A1210]" : "text-white";
-
   return (
     <>
       {/* ── Bar ─────────────────────────────────────────────────────────────── */}
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "nav-scrolled" : ""}`}>
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#1A1210]">
         <div className="max-w-[1600px] mx-auto px-6 sm:px-10 md:px-16">
-          <div className="flex items-center h-[64px] sm:h-[76px] relative">
+          <div className="flex items-center h-[64px] sm:h-[72px] relative">
 
             {/* LEFT NAV (desktop only) */}
             <nav className="hidden lg:flex items-center gap-8 xl:gap-12">
               {NAV.slice(0, 3).map((l) => (
                 <Link key={l.href} href={l.href}
-                  className={`text-[10px] tracking-[3px] uppercase link-gold transition-colors duration-300 ${textCol}`}>
+                  className="text-[10px] tracking-[3px] uppercase text-white/75 hover:text-white transition-colors duration-300">
                   {l.label}
                 </Link>
               ))}
@@ -51,31 +42,34 @@ export default function Navbar() {
             <button
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? "Close menu" : "Open menu"}
-              className={`lg:hidden transition-colors duration-300 p-1 ${textCol}`}
+              className="lg:hidden text-white/80 hover:text-white transition-colors p-1"
             >
               <Menu size={22} />
             </button>
 
             {/* LOGO — always centered */}
-            <Link href="/"
-              className={`absolute left-1/2 -translate-x-1/2 font-display text-[22px] sm:text-[28px] tracking-[8px] sm:tracking-[10px] uppercase font-light transition-colors duration-300 whitespace-nowrap ${textCol}`}>
-              QOYA
+            <Link href="/" className="absolute left-1/2 -translate-x-1/2">
+              <Image
+                src="/logo.jpg"
+                alt="QOYA Furniture"
+                width={110}
+                height={44}
+                className="h-[44px] sm:h-[50px] w-auto object-contain"
+                style={{ mixBlendMode: "screen" }}
+                priority
+              />
             </Link>
 
             {/* RIGHT NAV (desktop only) */}
             <div className="hidden lg:flex items-center gap-8 xl:gap-12 ml-auto">
               {NAV.slice(3).map((l) => (
                 <Link key={l.href} href={l.href}
-                  className={`text-[10px] tracking-[3px] uppercase link-gold transition-colors duration-300 ${textCol}`}>
+                  className="text-[10px] tracking-[3px] uppercase text-white/75 hover:text-white transition-colors duration-300">
                   {l.label}
                 </Link>
               ))}
               <Link href="/contact"
-                className={`text-[9px] tracking-[3px] uppercase border px-5 py-2.5 transition-all duration-300 ${
-                  scrolled
-                    ? "border-[#1A1210] text-[#1A1210] hover:bg-[#1A1210] hover:text-white"
-                    : "border-white/60 text-white hover:bg-white hover:text-[#1A1210]"
-                }`}>
+                className="text-[9px] tracking-[3px] uppercase border border-white/30 text-white/80 px-5 py-2.5 hover:bg-white hover:text-[#1A1210] transition-all duration-300">
                 Request a Quote
               </Link>
             </div>
@@ -89,14 +83,20 @@ export default function Navbar() {
         open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
       }`}>
 
-        {/* Top row: X left · QOYA center */}
+        {/* Top row: X left · Logo center */}
         <div className="flex items-center h-[64px] px-6 relative">
           <button onClick={() => setOpen(false)} className="text-white/70 hover:text-white transition-colors p-1">
             <X size={22} />
           </button>
-          <Link href="/" onClick={() => setOpen(false)}
-            className="absolute left-1/2 -translate-x-1/2 font-display text-white text-[20px] tracking-[8px] uppercase font-light whitespace-nowrap">
-            QOYA
+          <Link href="/" onClick={() => setOpen(false)} className="absolute left-1/2 -translate-x-1/2">
+            <Image
+              src="/logo.jpg"
+              alt="QOYA Furniture"
+              width={100}
+              height={40}
+              className="h-[40px] w-auto object-contain"
+              style={{ mixBlendMode: "screen" }}
+            />
           </Link>
         </div>
 

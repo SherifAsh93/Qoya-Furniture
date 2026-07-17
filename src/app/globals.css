@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory:    #FAF8F3;
-  --color-dark:     #1A1210;
+  --color-ivory:    #F7F6F4;
+  --color-dark:     #0F0D0C;
   --color-gold:     #B8925A;
-  --color-muted:    #7A6A59;
-  --color-surface:  #EDEBE4;
-  --color-surface2: #F3F0E8;
+  --color-muted:    #7A7570;
+  --color-surface:  #EEECEB;
+  --color-surface2: #F0EEE9;
 
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-sans:    'DM Sans', system-ui, sans-serif;
@@ -17,7 +17,7 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-ivory);
+    background-color: #F7F6F4;
     color: var(--color-dark);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -72,11 +72,10 @@
 }
 .link-gold:hover::after { width: 100%; }
 
-/* ── Nav glass ──────────────────────────────────────────────────────────── */
+/* ── Nav (dark, permanent) ──────────────────────────────────────────────── */
 .nav-scrolled {
-  background-color: rgba(250, 248, 243, 0.96);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 1px 0 rgba(26, 18, 16, 0.07);
+  background-color: #1A1210;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /* ── Scroll pill indicator ──────────────────────────────────────────────── */
