@@ -88,8 +88,8 @@ export default function Navbar() {
         style={{ background: "rgba(10, 8, 6, 0.92)" }}
       >
 
-        {/* Top strip: X left · brand right */}
-        <div className="flex items-center justify-between h-[62px] sm:h-[70px] px-5"
+        {/* Top strip: X left · brand right — solid bg to hide header behind */}
+        <div className="flex items-center justify-between h-[62px] sm:h-[70px] px-5 bg-[#0A0806]"
           style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
           <button onClick={() => setOpen(false)} className="text-white/60 hover:text-white transition-colors p-1">
             <X size={24} />
