@@ -48,13 +48,13 @@ export default function Navbar() {
             </button>
 
             {/* LOGO — always centered */}
-            <Link href="/" className="absolute left-1/2 -translate-x-1/2 bg-white px-3 py-1">
+            <Link href="/" className="absolute left-1/2 -translate-x-1/2">
               <Image
-                src="/logo.jpg"
+                src="/logo.png"
                 alt="QOYA Furniture"
-                width={120}
-                height={48}
-                className="h-[42px] sm:h-[48px] w-auto object-contain block"
+                width={130}
+                height={52}
+                className="h-[46px] sm:h-[54px] w-auto object-contain block"
                 priority
               />
             </Link>
@@ -87,13 +87,13 @@ export default function Navbar() {
           <button onClick={() => setOpen(false)} className="text-white/70 hover:text-white transition-colors p-1">
             <X size={22} />
           </button>
-          <Link href="/" onClick={() => setOpen(false)} className="absolute left-1/2 -translate-x-1/2 bg-white px-3 py-1">
+          <Link href="/" onClick={() => setOpen(false)} className="absolute left-1/2 -translate-x-1/2">
             <Image
-              src="/logo.jpg"
+              src="/logo.png"
               alt="QOYA Furniture"
-              width={110}
-              height={44}
-              className="h-[40px] w-auto object-contain block"
+              width={120}
+              height={48}
+              className="h-[44px] w-auto object-contain block"
             />
           </Link>
         </div>
