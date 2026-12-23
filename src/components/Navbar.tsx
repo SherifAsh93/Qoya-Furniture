@@ -1,155 +1,85 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import CollectionsMenu from "@/components/CollectionsMenu";
+import BrandLogo from "@/components/BrandLogo";
+import LogoLink from "@/components/LogoLink";
+import type { SiteSettings } from "@/lib/content-schema";
+type Props = { settings: SiteSettings; categories: { slug: string; title: string }[] };
 
-const NAV = [
-  { label: "Collections", href: "/collections" },
-  { label: "Gallery",     href: "/gallery" },
-  { label: "About Us",    href: "/about" },
-  { label: "Visit Us",    href: "/stores" },
-  { label: "Contact Us",  href: "/contact" },
-];
-
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
+export default function Navbar(props: Props) {
   const pathname = usePathname();
+  return <Navigation key={pathname} pathname={pathname} {...props} />;
+}
+
+function Navigation({ pathname, settings: SITE, categories }: Props & { pathname: string }) {
+  const NAV = SITE.navigation;
+  const split = Math.ceil(NAV.length / 2);
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButton.current?.focus();
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setOpen(false); menuButton.current?.focus(); }
+    };
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", escape);
+    };
   }, [open]);
 
-  useEffect(() => { setOpen(false); }, [pathname]);
+  const close = () => { setOpen(false); menuButton.current?.focus(); };
+  const desktopLink = "text-[10px] tracking-[3px] uppercase text-brown hover:text-gold transition-colors duration-300 cursor-pointer";
+  const navLink = (link: SiteSettings["navigation"][number], i: number) => <Link key={i} href={link.href} className={desktopLink}>{link.label}</Link>;
 
   return (
     <>
-      {/* ── Top Bar ─────────────────────────────────────────────────────────── */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0F0D0C]">
-        <div className="px-4 sm:px-8">
-          <div className="flex items-center justify-between h-[72px] sm:h-[80px]">
-
-            {/* HAMBURGER left */}
-            <button
-              onClick={() => setOpen(true)}
-              aria-label="Open menu"
-              className="text-white/70 hover:text-white transition-colors p-1 lg:hidden"
-            >
-              <Menu size={26} />
-            </button>
-
-            {/* DESKTOP left nav */}
-            <nav className="hidden lg:flex items-center gap-10">
-              {NAV.slice(0, 2).map((l) => (
-                <Link key={l.href} href={l.href}
-                  className="text-[10px] tracking-[3px] uppercase text-white/55 hover:text-white transition-colors duration-300">
-                  {l.label}
-                </Link>
-              ))}
-            </nav>
-
-            {/* LOGO — right on mobile · centered on desktop */}
-            <Link href="/" className="lg:absolute lg:left-1/2 lg:-translate-x-1/2">
-              <div style={{ background: "#F2E8DC", padding: "8px 22px" }}>
-                <Image
-                  src="/logo.png"
-                  alt="QOYA Furniture"
-                  width={150}
-                  height={60}
-                  className="h-[54px] sm:h-[64px] w-auto object-contain block"
-                  priority
-                />
-              </div>
-            </Link>
-
-            {/* DESKTOP right nav */}
-            <div className="hidden lg:flex items-center gap-10">
-              {NAV.slice(2).map((l) => (
-                <Link key={l.href} href={l.href}
-                  className="text-[10px] tracking-[3px] uppercase text-white/55 hover:text-white transition-colors duration-300">
-                  {l.label}
-                </Link>
-              ))}
-            </div>
-
-          </div>
+      <header className="fixed top-0 left-0 right-0 z-50 bg-ivory border-b border-brown/15">
+        <div className="px-5 sm:px-8 flex items-center justify-between h-20 sm:h-24">
+          <button ref={menuButton} onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}
+            aria-controls="mobile-menu" className="text-brown hover:text-gold transition-colors inline-flex items-center justify-center size-11 -ml-2 lg:hidden">
+            <Menu size={26} />
+          </button>
+          <nav aria-label="Main navigation" className="hidden lg:flex flex-1 flex-wrap items-center gap-x-7 gap-y-3">
+            {NAV.slice(0, split).map(navLink)}
+          </nav>
+          <LogoLink className="shrink-0 lg:mx-8">
+            <BrandLogo priority src={SITE.logo} name={SITE.name} />
+          </LogoLink>
+          <nav aria-label="Company navigation" className="hidden lg:flex flex-1 flex-wrap justify-end items-center gap-x-7 gap-y-3">
+            {NAV.slice(split).map(navLink)}
+          </nav>
         </div>
       </header>
 
-      {/* ── Mobile Overlay — semi-transparent so hero bleeds through ────────── */}
-      <div
-        className={`fixed inset-0 z-[60] flex flex-col lg:hidden transition-opacity duration-500 ${
-          open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-        style={{ background: "rgba(8, 6, 4, 0.93)" }}
-      >
-        {/* Top strip — solid so header logo is hidden behind */}
-        <div
-          className="flex items-center justify-between px-5 bg-[#0A0806]"
-          style={{ height: "72px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}
-        >
-          <button onClick={() => setOpen(false)} className="text-white/60 hover:text-white transition-colors p-1">
-            <X size={26} />
-          </button>
-          <span className="font-display text-white/40 font-light tracking-[10px] uppercase text-[11px]">
-            QOYA FURNITURE
-          </span>
+      <div id="mobile-menu" aria-hidden={!open} inert={!open}
+        className={`fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-ivory text-brown lg:hidden transition-opacity duration-300 ${open ? "visible opacity-100" : "invisible opacity-0 pointer-events-none"}`}>
+        <div className="flex shrink-0 items-center justify-between px-5 sm:px-8 h-20 sm:h-24 border-b border-brown/15">
+          <button ref={closeButton} onClick={close} aria-label="Close menu" className="text-brown hover:text-gold inline-flex items-center justify-center size-11 -ml-2"><X size={26} /></button>
+          <LogoLink onNavigate={close}><BrandLogo src={SITE.logo} name={SITE.name} /></LogoLink>
         </div>
-
-        {/* Big brand name — like ALY ARAFA in bar.jpeg */}
-        <div className="px-6 pt-10 pb-4">
-          <p className="font-display text-white font-light tracking-[3px]"
-            style={{ fontSize: "clamp(56px, 18vw, 88px)", lineHeight: 1 }}>
-            QOYA
-          </p>
-        </div>
-
-        {/* Nav links — Title Case, serif font, larger, like bar.jpeg */}
-        <nav className="flex-1 flex flex-col">
-          {NAV.map((l) => {
-            const active = pathname === l.href || (l.href === "/about" && pathname === "/about");
-            return (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className={`flex items-center px-6 font-display font-light transition-colors duration-200 ${
-                  active
-                    ? "bg-white text-[#0F0D0C]"
-                    : "text-white/80 hover:text-white hover:bg-white/5"
-                }`}
-                style={{
-                  fontSize: "clamp(17px, 4.5vw, 22px)",
-                  paddingTop: "15px",
-                  paddingBottom: "15px",
-                  borderBottom: "1px solid rgba(255,255,255,0.06)",
-                }}
-              >
-                {l.label}
-              </Link>
-            );
-          })}
+        <nav aria-label="Mobile navigation" className="flex-1 flex flex-col pt-5">
+          {NAV.map((link, i) => link.href === "/collections" ? <CollectionsMenu key={`${i}-${open}`} mobile onNavigate={close} categories={categories} label={link.label} allLabel={SITE.collectionLabels.all} /> : <Link key={i} href={link.href} onClick={close}
+            aria-current={pathname === link.href ? "page" : undefined}
+            className={`px-6 py-[15px] border-b border-brown/10 font-display text-[clamp(20px,4.5vw,24px)] transition-colors ${pathname === link.href ? "bg-surface text-brown" : "text-brown hover:bg-surface2"}`}>
+            {link.label}
+          </Link>)}
         </nav>
-
-        {/* Bottom */}
-        <div
-          className="flex items-center justify-between px-6 py-5"
-          style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
-        >
-          <div className="flex gap-6 text-[8px] tracking-[3px] uppercase text-white/25">
-            <a href="#" className="hover:text-white/50 transition-colors">Instagram</a>
-            <a href="#" className="hover:text-white/50 transition-colors">Facebook</a>
+        <div className="flex shrink-0 items-center justify-between gap-4 px-6 py-6 border-t border-brown/15">
+          <div className="flex gap-5 text-[9px] tracking-[2px] uppercase text-muted">
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-brown">Instagram</a>
+            <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-brown">Facebook</a>
           </div>
-          <Link
-            href="/contact"
-            onClick={() => setOpen(false)}
-            className="text-[8px] tracking-[3px] uppercase border border-[#B8925A]/60 text-[#B8925A] px-5 py-2.5 hover:bg-[#B8925A] hover:text-white transition-all"
-          >
-            Inquiry
-          </Link>
+          <Link href="/contact" onClick={close} className="button-outline text-[9px] tracking-[2px] uppercase px-4 py-2.5">Inquiry</Link>
         </div>
       </div>
     </>
