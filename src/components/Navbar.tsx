@@ -70,7 +70,7 @@ function Navigation({ pathname, settings: SITE, categories }: Props & { pathname
         <nav aria-label="Mobile navigation" className="flex-1 flex flex-col pt-5">
           {NAV.map((link, i) => link.href === "/collections" ? <CollectionsMenu key={`${i}-${open}`} mobile onNavigate={close} categories={categories} label={link.label} allLabel={SITE.collectionLabels.all} /> : <Link key={i} href={link.href} onClick={close}
             aria-current={pathname === link.href ? "page" : undefined}
-            className={`px-6 py-[15px] border-b border-brown/10 font-display text-[clamp(20px,4.5vw,24px)] transition-colors ${pathname === link.href ? "bg-surface text-brown" : "text-brown hover:bg-surface2"}`}>
+            className={`px-6 py-[15px] border-b border-brown/10 font-display text-[clamp(20px,4.5vw,24px)] transition-colors cursor-pointer ${pathname === link.href ? "bg-surface text-brown" : "text-brown hover:bg-surface2"}`}>
             {link.label}
           </Link>)}
         </nav>
